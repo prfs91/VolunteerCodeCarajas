@@ -29,7 +29,7 @@ jobs:
       DATABASE_URL: postgresql://postgres:somente-nos-testes@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install -r requirements-dev.txt
@@ -48,7 +48,7 @@ jobs:
       DATABASE_URL: sqlite:///db.sqlite3
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
