@@ -1,0 +1,70 @@
+name: 🐛 Relatar um erro
+description: Algo não funciona como deveria
+title: "[Erro] "
+labels: ["🐛 bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigada por ajudar a melhorar o projeto! Esta página é pública: **use somente dados fictícios**, inclusive nas imagens.
+        Se for uma falha de segurança, siga a [Política de Segurança](https://github.com/prfs91/VolunteerCodeCarajas/security/policy).
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Conte também o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Abra a página de cadastro
+        2. Preencha o formulário
+        3. Clique em Salvar
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema operacional
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Celular ou tablet
+    validations:
+      required: true
+  - type: dropdown
+    id: execucao
+    attributes:
+      label: Como você roda o projeto?
+      options:
+        - iniciar.py
+        - Docker
+        - Outro jeito ou não sei
+    validations:
+      required: true
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto
+      options:
+        - Alto, não consigo usar o sistema
+        - Médio, há outro jeito de fazer
+        - Baixo, é um detalhe visual ou de texto
+    validations:
+      required: true
+  - type: textarea
+    id: extras
+    attributes:
+      label: Mensagens de erro, imagens e outras informações
+      description: Antes de colar, apague senhas, tokens e dados pessoais.
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: Não incluí dados de pessoas reais nem senhas.
+          required: true

@@ -4,7 +4,7 @@
 
 ---
 
-[**PT-BR**](./README.md)
+[**PT-BR**](./README.md) | [**Contributing**](./CONTRIBUTING.md) | [**Security**](./SECURITY.md) (guides in Portuguese)
 
 ## 📖 **About the Project**
 
@@ -87,6 +87,14 @@ If you identify with the project, have suggestions, or want to contribute in any
 This project is not just about **developing a system**. It is about **inclusion, diversity, and learning**. Here, every line of code is a chance to break **boundaries**, to transform **lives**, and to show that, with **collaboration**, we can create something **sustainable and transformative**.
 
 **Join me** to create a **more inclusive and accessible future**. ✨
+
+---
+
+## 👥 **Volunteer Contributors**
+
+<a href="https://github.com/prfs91/VolunteerCodeCarajas/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=prfs91/VolunteerCodeCarajas" alt="Photos of the people who contributed to the project">
+</a>
 
 ---
 

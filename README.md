@@ -13,7 +13,10 @@
 <table>
   <tr>
     <td><a href="docs/SUMMARY.md"><strong>SUMMARY</strong></a></td>
+    <td><a href="./setup.md"><strong>Como rodar</strong></a></td>
     <td><a href="./CONTRIBUTING.md"><strong>Contribuição</strong></a></td>
+    <td><a href="./CODE_OF_CONDUCT.md"><strong>Conduta</strong></a></td>
+    <td><a href="./SECURITY.md"><strong>Segurança</strong></a></td>
     <td><a href="./README-en.md"><strong>EN-US</strong></a></td>
   </tr>
 </table>
@@ -155,8 +158,7 @@ Este é um **projeto voluntário**, que comecei a desenvolver **do zero**, com o
 <div align="justify">
 
   Este projeto utiliza o script [`wait-for-it.sh`](https://github.com/vishnubob/wait-for-it) criado por [vishnubob](https://github.com/vishnubob), licenciado sob a [MIT License](https://github.com/vishnubob/wait-for-it/blob/master/LICENSE).
-Esse script foi incluído na raiz deste repositório para facilitar o uso com containers e serviços que exigem espera por dependências.
-  **MIT License**, o que significa que ele é **open source** e livre para contribuições e modificações, com a única exigência de que você mantenha os créditos originais.
+Esse script foi incluído na raiz deste repositório para facilitar o uso com containers e serviços que exigem espera por dependências. O texto completo da licença está em [Avisos de terceiros](THIRD_PARTY_NOTICES.md).
 
 </div>
 
@@ -168,8 +170,8 @@ Esse script foi incluído na raiz deste repositório para facilitar o uso com co
 
 Se você se identifica com o projeto, tem sugestões ou deseja contribuir de alguma forma, **estou aberta a conversas e colaborações**! 😊
 
-- 💬 **Me envie uma mensagem aqui no GitHub** ou por e-mail para [**pamellaferreira.si@gmail.com**](mailto:pamellaferreira.si@gmail.com)  
-- 🔗 **Se você quiser saber mais** ou simplesmente **acompanhar a jornada**, siga-me no [LinkedIn](https://www.linkedin.com/in/robertaferreira91)  
+- 💬 **Me envie uma mensagem aqui no GitHub** ou por e-mail para [**pamellaferreira.si@gmail.com**](mailto:pamellaferreira.si@gmail.com)
+- 🔗 **Se você quiser saber mais** ou simplesmente **acompanhar a jornada**, siga-me no [LinkedIn](https://www.linkedin.com/in/robertaferreira91)
 - 📲 **Ou fale comigo diretamente pelo WhatsApp:** [Clique para enviar mensagem](https://wa.me/5594992797521)
 
 </div>
@@ -204,8 +206,11 @@ Se você se identifica com o projeto, tem sugestões ou deseja contribuir de alg
 
 ## 👥 **Contribuidores Voluntários**
 
-<!-- INICIO-CONTRIBUIDORES -->
-<!-- FIM-CONTRIBUIDORES -->
+Obrigada a cada pessoa que ajudou a construir este projeto! 💙
+
+<a href="https://github.com/prfs91/VolunteerCodeCarajas/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=prfs91/VolunteerCodeCarajas" alt="Fotos das pessoas que contribuíram com o projeto">
+</a>
 
 ---
 
@@ -219,4 +224,4 @@ Com carinho,
 
 ---
 
-**Última modificação em:** 16/06/2025
+**Última modificação em:** 23/12/2026
