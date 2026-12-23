@@ -1,9 +1,3 @@
-Model and Form Expansion & Admin and Template Improvements
-
-Model and Form Expansion & Admin and Template Improvements
-
-- Created `base.html` with global layout and Bootstrap integration.
-
 # 📋 CHANGELOG
 
 Todas as mudanças significativas neste projeto serão documentadas neste arquivo.
@@ -14,11 +8,32 @@ O formato segue parcialmente o padrão [Keep a Changelog](https://keepachangelog
 
 ### Added
 
-- (Planeje aqui futuras adições ainda não feitas)
+- Política de Segurança (`SECURITY.md`) e avisos de terceiros (`THIRD_PARTY_NOTICES.md`).
+- Formulários de issue e modelo de pull request, exibidos pelo próprio GitHub.
+- Guias de branches, de pull requests e de testes.
+- Fotos de quem contribuiu nos dois READMEs.
+- `iniciar.py`, que prepara e inicia o projeto no Linux, no Windows e no macOS.
+- Testes automáticos a cada pull request e avisos do Dependabot.
 
 ### Changed
 
-- (Documente aqui mudanças que ainda não foram lançadas)
+- Guia de Contribuição, Código de Conduta, Convenção de Commits e guia de clonagem revisados.
+- A convenção passa a usar `tipo(escopo):`, sem espaço, e tem menos tipos.
+
+### Fixed
+
+- Erro que impedia o terceiro cadastro do ano.
+- Página inicial, que não abria por causa de uma tag quebrada em duas linhas.
+
+### Removed
+
+- Automação da lista de contribuidores, substituída por uma imagem que se atualiza sozinha.
+
+### Security
+
+- Lista, cadastro e documentos de associados exigem login e permissão.
+- Documentos enviados ficam fora da pasta do código.
+- A senha do banco não aparece mais no terminal.
 
 ---
 

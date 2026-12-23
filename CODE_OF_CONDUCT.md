@@ -2,7 +2,7 @@
 
 Bem-vindo(a) ao **VolunteerCodeCarajas**!
 
-Este projeto é dedicado a construir uma comunidade aberta, acolhedora, diversa e livre de assédio para todos. Nosso objetivo é promover um ambiente no qual cada pessoa se sinta respeitada, independente de idade, corpo, deficiência, etnia, identidade ou expressão de gênero, nível de experiência, educação, status socioeconômico, nacionalidade, aparência pessoal, raça, religião, identidade ou orientação sexual.
+Este projeto é dedicado a construir uma comunidade aberta, acolhedora, diversa e livre de assédio para todos. Nosso objetivo é promover um ambiente no qual cada pessoa se sinta respeitada, independentemente de idade, corpo, deficiência, etnia, identidade ou expressão de gênero, nível de experiência, educação, status socioeconômico, nacionalidade, aparência pessoal, raça, religião, identidade ou orientação sexual.
 
 ---
 
@@ -32,8 +32,10 @@ Ao participar deste projeto, você concorda em:
 - Uso de linguagem ou imagens sexualizadas.
 - Assédio público ou privado de qualquer natureza.
 - Comentários ofensivos relacionados a características pessoais.
+- Capacitismo, como infantilizar, ridicularizar ou duvidar da capacidade de pessoas com deficiência ou neurodivergentes.
+- Divulgação de dados pessoais ou de saúde de outra pessoa sem autorização.
 - Intimidação deliberada, perseguição ou stalking.
-- Interrupções ou discriminação injustificada em debates e discussões.
+- Qualquer forma de discriminação e interrupções repetidas em debates e discussões.
 
 ---
 
@@ -50,11 +52,15 @@ As violações podem resultar em medidas corretivas, a critério da equipe de ma
 
 ## 📩 Processo de Denúncia
 
-Se você presenciar ou sofrer qualquer comportamento inaceitável, entre em contato imediatamente:
+Se você presenciar ou sofrer qualquer comportamento inaceitável, entre em contato assim que se sentir em segurança para isso:
 
 - **E-mail para denúncias:** [robertaferreira.ec@gmail.com](mailto:robertaferreira.ec@gmail.com)
 
-Todas as denúncias serão tratadas com confidencialidade e seriedade.
+Se possível, conte o que aconteceu, quando e onde, com links ou capturas de tela.
+
+Todas as denúncias serão tratadas com confidencialidade e seriedade. Retaliação contra quem denuncia de boa-fé também viola este Código.
+
+Falhas de segurança do sistema têm outro caminho: a [Política de Segurança](SECURITY.md).
 
 ---
 
@@ -94,5 +100,5 @@ Este Código foi inspirado no [Contributor Covenant, versão 2.1](https://www.co
 ---
 
 <p align="right">
-  <strong>📅 Última atualização:</strong> 28/04/2025
+  <strong>📅 Última atualização:</strong> 23/12/2026
 </p>

@@ -102,7 +102,7 @@ Guia prático para desenvolvedores e colaboradores.
 - 🖥️ Ambiente recomendado (VS Code + extensões)
 - ✅ Checklist de primeiros passos
 
-🔗 Acesse: [Fluxo de Instalação e Uso](./Fluxo-de-Instalacao)
+🔗 Acesse: [Como rodar o projeto](https://github.com/prfs91/VolunteerCodeCarajas/blob/main/setup.md)
 
 ---
 
@@ -118,7 +118,7 @@ Este projeto é colaborativo! Sua ajuda é muito bem-vinda 💙
 - ✍️ Ajudar na documentação e no Wiki
 - 📑 Seguir boas práticas e padrões do projeto
 
-🔗 Veja como: [Guia de Contribuição](./Como-Colaborar)
+🔗 Veja como: [Guia de Contribuição](https://github.com/prfs91/VolunteerCodeCarajas/blob/main/CONTRIBUTING.md)
 
 ---
 

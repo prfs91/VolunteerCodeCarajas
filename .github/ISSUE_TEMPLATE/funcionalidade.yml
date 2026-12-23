@@ -1,0 +1,41 @@
+name: 🌟 Sugerir uma funcionalidade
+description: Uma ideia nova ou uma melhoria no que já existe
+title: "[Sugestão] "
+labels: ["🔄 melhoria contínua"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigada pela ideia! 💙 Esta página é pública: **use somente dados fictícios**.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve, e para quem?
+      placeholder: Muitas famílias têm mais de uma pessoa com deficiência, e hoje não há como registrar esse vínculo.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você gostaria que existisse?
+      placeholder: Um botão "Adicionar dependente" na tela da pessoa associada.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Como saber que ficou pronto?
+      description: Pense também em acessibilidade, como teclado, leitor de tela e contraste.
+  - type: textarea
+    id: extras
+    attributes:
+      label: Ideias técnicas, imagens ou issues relacionadas
+  - type: dropdown
+    id: ajuda
+    attributes:
+      label: Você quer ajudar?
+      options:
+        - Sim, programando
+        - Sim, com documentação
+        - Sim, testando ou revisando
+        - Por enquanto, só estou sugerindo

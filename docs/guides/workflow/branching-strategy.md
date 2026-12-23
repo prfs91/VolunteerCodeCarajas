@@ -1,29 +1,73 @@
-<!--
+# 🌿 Estratégia de Branches
 
-docs/
-├── guides/                          	    # Guias práticos agrupados por domínio
-│   ├── workflow/                    	    # Fluxos de trabalho e regras
-│   │   ├── commit-conventions.md    	    # Convenção de commits
-│   │   ├── branching-strategy.md    	    # Estratégia de branches
-│   │   └── pull-request-process.md  	    # Processo de PRs
+O projeto usa um fluxo simples: uma branch principal, a `main`, e branches curtas para cada mudança. Não existe branch `develop`.
 
-# Estratégia de branches
+## A branch `main`
 
--->
+A `main` guarda a versão mais recente e precisa estar sempre funcionando. Ela é protegida:
 
-# Em breve
+- toda mudança entra por pull request;
+- os quatro testes automáticos precisam passar;
+- a responsável pelo código, definida em [`.github/CODEOWNERS`](../../../.github/CODEOWNERS), precisa aprovar;
+- um commit novo depois da aprovação exige outra aprovação;
+- ninguém pode reescrever o histórico (`push --force`) nem apagar a branch.
 
-Estamos trabalhando para trazer mais informações a esta documentação.
+## Nome das branches
 
-Fique atento às próximas atualizações!
+```text
+tipo/descricao-breve
+```
 
----
+Use letras minúsculas, sem espaços nem acentos, com palavras separadas por hífen. O tipo é o mesmo da [Convenção de Commits](commit-conventions.md).
 
-> ⚠️ **Aviso Importante:**
-> 
-> Esta documentação está em fase de desenvolvimento. 
-> Algumas seções podem estar incompletas ou temporariamente indisponíveis.
-> Atualizações estão sendo realizadas de forma contínua para aprimorar o conteúdo.
+| Exemplo | Para quê |
+| --- | --- |
+| `feat/filtro-associados` | Funcionalidade nova |
+| `fix/validacao-cpf` | Correção de erro |
+| `docs/guia-docker` | Documentação |
+| `security/permissao-documentos` | Melhoria de segurança |
+
+Para uma **falha de segurança ainda não divulgada**, não crie branch pública: siga a [Política de Segurança](../../../SECURITY.md).
+
+## Ciclo de uma branch
+
+1. **Atualize a `main` antes de começar.** Em um fork:
+
+   ```bash
+   git switch main
+   git pull --ff-only upstream main
+   ```
+
+   Se você clonou o repositório original, use `origin` no lugar de `upstream`.
+
+2. **Crie a branch:**
+
+   ```bash
+   git switch -c feat/filtro-associados
+   ```
+
+3. **Se a `main` avançar enquanto você trabalha**, traga as novidades para a sua branch:
+
+   ```bash
+   git fetch upstream
+   git merge upstream/main
+   ```
+
+4. **Abra o pull request** seguindo o [Processo de Pull Requests](pull-request-process.md).
+
+5. **Depois do merge, apague a branch:**
+
+   ```bash
+   git switch main
+   git pull --ff-only upstream main
+   git branch -d feat/filtro-associados
+   ```
+
+Prefira branches que durem poucos dias. Quanto mais tempo separada, maior a chance de conflito.
+
+## Correções urgentes
+
+Correção urgente segue o mesmo caminho: branch `fix/...`, pull request e testes. Ela só passa na frente na fila de revisão.
 
 ---
 
@@ -43,5 +87,5 @@ Fique atento às próximas atualizações!
 ---
 
 <p align="right">
-  <strong>📅 Última atualização:</strong> 28/04/2025
+  <strong>📅 Última atualização:</strong> 23/12/2026
 </p>

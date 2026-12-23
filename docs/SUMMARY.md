@@ -3,7 +3,7 @@
 
 Bem-vindo à documentação oficial do **VolunteerCodeCarajas**!
 
-Aqui você encontrará todas as informações necessárias para instalar, configurar, contribuir e entender a estrutura do sistema.  
+Aqui você encontrará todas as informações necessárias para instalar, configurar, contribuir e entender a estrutura do sistema.
 Siga o sumário abaixo para navegar de maneira rápida e organizada.
 
 ## 📖 Introdução
@@ -11,43 +11,47 @@ Siga o sumário abaixo para navegar de maneira rápida e organizada.
 - [Changelog de Versões](../CHANGELOG.md)
 
 ## 🛠️ Guia de Instalação e Ambiente
+- [Como rodar o projeto](../setup.md)
 - [Clonando o Repositório](guides/setup/cloning-repo.md)
 - [Configurando o Script Start.ps1](guides/setup/configure-start-ps1.md)
 - [Instalação do Docker](guides/setup/docker-setup.md)
 - [Instalação do PostgreSQL no Windows](guides/setup/postgresql-windows.md)
 
 ## 🔀 Fluxo de Trabalho e Contribuição
-- [Convenções de Commits](guides/workflow/commit-conventions.md)
+- [Guia de Contribuição](../CONTRIBUTING.md)
+- [Convenção de Commits](guides/workflow/commit-conventions.md)
 - [Estratégia de Branches](guides/workflow/branching-strategy.md)
 - [Processo de Pull Requests](guides/workflow/pull-request-process.md)
 - [Código de Conduta](../CODE_OF_CONDUCT.md)
-- [Guia de Contribuição](../CONTRIBUTING.md)
+- [Política de Segurança](../SECURITY.md)
 
 ## 🏗️ Arquitetura do Sistema
 - [Visão Geral da Arquitetura](architecture/overview.md)
-- [Diagrama da Arquitetura](architecture/diagram.png)
 
 ## 🧪 Testes e Qualidade
-- [Estratégias de Testes](guides/quality/testing.md)
+- [Testes](guides/quality/testing.md)
 - [Práticas de Logging](guides/quality/logging.md)
 
 ## 🌍 Internacionalização (i18n)
 - [Traduzindo a Interface do Sistema](guides/i18n/translate-ui.md)
 - [Traduzindo a Documentação](guides/i18n/documentation-translations.md)
 
-## 📄 Templates
-- [Template: Reportar Bug](templates/issue-bug.md)
-- [Template: Solicitar Funcionalidade](templates/issue-feature.md)
-- [Template: Pull Request](templates/pull-request.md)
+## 📄 Modelos
+O GitHub mostra estes modelos ao abrir uma issue ou um pull request:
+
+- [Relatar um erro](../.github/ISSUE_TEMPLATE/bug.yml)
+- [Sugerir uma funcionalidade](../.github/ISSUE_TEMPLATE/funcionalidade.yml)
+- [Pull request](../.github/PULL_REQUEST_TEMPLATE.md)
 
 ## 📜 Licença
 - [Licença MIT](../LICENSE)
+- [Avisos de terceiros](../THIRD_PARTY_NOTICES.md)
 
 ---
 
 > ⚠️ **Aviso Importante:**
-> 
-> Esta documentação está em fase de desenvolvimento. 
+>
+> Esta documentação está em fase de desenvolvimento.
 > Algumas seções podem estar incompletas ou temporariamente indisponíveis.
 > Atualizações estão sendo realizadas de forma contínua para aprimorar o conteúdo.
 
@@ -69,5 +73,5 @@ Siga o sumário abaixo para navegar de maneira rápida e organizada.
 ---
 
 <p align="right">
-  <strong>📅 Última atualização:</strong> 28/04/2025
+  <strong>📅 Última atualização:</strong> 23/12/2026
 </p>
