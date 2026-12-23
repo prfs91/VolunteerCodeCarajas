@@ -1,120 +1,115 @@
-from django.test import TestCase
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
+
+import requests
+from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import connection
+from django.test import (TestCase, TransactionTestCase, override_settings,
+                         skipUnlessDBFeature)
 from django.urls import reverse
+from django.utils import timezone
+from validate_docbr import CPF
 
-from .models import Associado
+from .models import Associado, ContadorAssociado
 
 
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class AssociadoTests(TestCase):
 
     def setUp(self):
-        # Dados válidos para os testes
-        self.valid_data_1 = {
-            'nome': 'Maria Silva',
-            'nome_social': 'Maria',
+        # Simula o ViaCEP fora do ar: os testes não dependem da internet
+        falha = patch('associados.models.requests.get', side_effect=requests.ConnectionError)
+        falha.start()
+        self.addCleanup(falha.stop)
+        self.admin = get_user_model().objects.create_superuser('admin', password='senha-so-de-teste')
+
+    def dados(self, **extras):
+        # Dados fictícios, com CPF gerado na hora
+        return {
+            'nome': 'Pessoa Teste',
             'data_nascimento': '1990-05-10',
-            'cpf': '123.456.789-00',
-            'rg': '1234567',
-            'orgao_emissor': 'SSP',
-            'sexo': 'Feminino',
-            'estado_civil': 'Solteira',
-            'nacionalidade': 'Brasileira',
-            'naturalidade': 'Belém',
-            'endereco': 'Rua das Flores, 123',
-            'cep': '66000-000',
-            'telefone': '(91)99999-0000',
-            'email': 'maria@example.com',
-            'tipo_deficiencia': 'Visual',
-            'cid': 'H54',
-            'necessidades_acessibilidade': 'Braille',
-            'data_diagnostico': '2005-08-15',
-            'numero_associado': 'A001',
+            'cpf': CPF().generate(True),
+            'cep': '68455-000',
+            'email': 'teste@example.com',
             'status': 'ativo',
-            'autorizacao_uso_imagem': True,
-            'escolaridade': 'Ensino Médio',
-            'ocupacao': 'Estudante',
-            'renda_familiar': '1200.00',
-            'recebe_beneficio': 'Sim',
-            'participa_outros_programas': 'Programa X',
-            'ativo': True,
+            **extras,
         }
 
-        self.valid_data_2 = {
-            'nome': 'João Pereira',
-            'nome_social': '',
-            'data_nascimento': '1985-03-22',
-            'cpf': '987.654.321-00',
-            'rg': '7654321',
-            'orgao_emissor': 'SSP',
-            'sexo': 'Masculino',
-            'estado_civil': 'Casado',
-            'nacionalidade': 'Brasileiro',
-            'naturalidade': 'São Paulo',
-            'endereco': 'Avenida Brasil, 45',
-            'cep': '01000-000',
-            'telefone': '(11)98888-9999',
-            'email': 'joao@example.com',
-            'tipo_deficiencia': 'Auditiva',
-            'cid': 'H91',
-            'necessidades_acessibilidade': 'Libras',
-            'data_diagnostico': '2010-09-20',
-            'numero_associado': 'A002',
-            'status': 'ativo',
-            'autorizacao_uso_imagem': False,
-            'escolaridade': 'Superior Completo',
-            'ocupacao': 'Engenheiro',
-            'renda_familiar': '5000.00',
-            'recebe_beneficio': 'Não',
-            'participa_outros_programas': 'Nenhum',
-            'ativo': True,
-        }
+    def test_paginas_abrem_sem_erro(self):
+        self.assertContains(self.client.get(reverse('home')), 'Bem-vindo')
+        self.client.force_login(self.admin)
+        for nome in ['lista_associados', 'cadastrar_associado', 'admin:index']:
+            with self.subTest(pagina=nome):
+                self.assertEqual(self.client.get(reverse(nome)).status_code, 200)
 
-    def test_formulario_associado_valido_cria_objeto(self):
-        response_1 = self.client.post(reverse('cadastrar_associado'), self.valid_data_1)
-        response_2 = self.client.post(reverse('cadastrar_associado'), self.valid_data_2)
+    def test_visitante_sem_login_nao_acessa_nada(self):
+        caminhos = [
+            reverse('lista_associados'),
+            reverse('cadastrar_associado'),
+            reverse('abrir_documento', args=['associados/laudo.pdf']),
+        ]
+        for caminho in caminhos:
+            with self.subTest(caminho=caminho):
+                resposta = self.client.get(caminho)
+                self.assertRedirects(resposta, f"{reverse('admin:login')}?next={caminho}")
+        self.client.post(reverse('cadastrar_associado'), self.dados())
+        self.assertEqual(Associado.objects.count(), 0)
 
-        self.assertEqual(response_1.status_code, 302)  # Redirecionamento após sucesso
-        self.assertEqual(response_2.status_code, 302)  # Redirecionamento após sucesso
+    def test_usuario_sem_permissao_e_bloqueado(self):
+        self.client.force_login(get_user_model().objects.create_user('comum'))
+        self.assertEqual(self.client.get(reverse('lista_associados')).status_code, 403)
 
-        # Verificar se os objetos foram criados no banco de dados
-        self.assertEqual(Associado.objects.count(), 2)
+    def test_tres_cadastros_recebem_numeros_em_sequencia(self):
+        self.client.force_login(self.admin)
+        for _ in range(3):
+            resposta = self.client.post(reverse('cadastrar_associado'), self.dados())
+            self.assertRedirects(resposta, reverse('lista_associados'))
+        numeros = Associado.objects.order_by('id').values_list('numero_associado', flat=True)
+        self.assertEqual([n[-4:] for n in numeros], ['0001', '0002', '0003'])
 
-        # Verificar os dados dos associados criados
-        associado_1 = Associado.objects.get(cpf='123.456.789-00')
-        associado_2 = Associado.objects.get(cpf='987.654.321-00')
+    def test_contador_continua_dos_associados_existentes(self):
+        ano = timezone.localdate().year
+        dados = self.dados(numero_associado=f'ASSOC-{ano}-0041')
+        Associado.objects.create(**dados)
+        novo = Associado.objects.create(**self.dados())
+        self.assertEqual(novo.numero_associado, f'ASSOC-{ano}-0042')
 
-        self.assertEqual(associado_1.nome, 'Maria Silva')
-        self.assertEqual(associado_1.email, 'maria@example.com')
-        self.assertEqual(associado_2.nome, 'João Pereira')
-        self.assertEqual(associado_2.email, 'joao@example.com')
+    def test_laudo_aceita_pdf_e_recusa_html(self):
+        self.client.force_login(self.admin)
+        html = SimpleUploadedFile('laudo.html', b'<script></script>')
+        self.client.post(reverse('cadastrar_associado'), self.dados(laudo_medico=html))
+        self.assertEqual(Associado.objects.count(), 0)
 
-    def test_template_lista_renderiza_associados(self):
-        # Criando dois associados
-        Associado.objects.create(
-            nome='Lucas Oliveira',
-            data_nascimento='1992-07-15',
-            cpf='111.222.333-44',
-            endereco='Rua B, 456',
-            cep='66000-002',
-            email='lucas@example.com',
-            tipo_deficiencia='Nenhuma',
-            numero_associado='A003',
-            status='ativo',
-            ativo=True,
-        )
-        Associado.objects.create(
-            nome='Ana Souza',
-            data_nascimento='1988-10-20',
-            cpf='555.666.777-88',
-            endereco='Avenida X, 789',
-            cep='66000-003',
-            email='ana@example.com',
-            tipo_deficiencia='Visual',
-            numero_associado='A004',
-            status='ativo',
-            ativo=True,
-        )
+        pdf = SimpleUploadedFile('laudo-maria.pdf', b'%PDF-1.4')
+        self.client.post(reverse('cadastrar_associado'), self.dados(laudo_medico=pdf))
+        laudo = Associado.objects.get().laudo_medico
+        self.assertNotIn('maria', laudo.name)
+        self.assertEqual(self.client.get(laudo.url).status_code, 200)
+        self.client.logout()
+        self.assertEqual(self.client.get(laudo.url).status_code, 302)
 
-        # Verificando se a lista de associados está sendo renderizada corretamente
-        response = self.client.get(reverse('lista_associados'))
-        self.assertContains(response, 'Lucas Oliveira')
-        self.assertContains(response, 'Ana Souza')
+
+# O SQLite não trata gravações simultâneas como o PostgreSQL, então lá este teste é pulado
+@skipUnlessDBFeature('has_select_for_update')
+class CadastrosSimultaneosTests(TransactionTestCase):
+
+    def test_cadastros_ao_mesmo_tempo_nao_falham_nem_repetem_numero(self):
+        quantidade = 20
+        cpfs = [CPF().generate(True) for _ in range(quantidade)]
+
+        def cadastrar(cpf):
+            try:
+                return Associado.objects.create(
+                    nome='Pessoa Teste', cpf=cpf, email='teste@example.com').numero_associado
+            finally:
+                connection.close()
+
+        with patch('associados.models.requests.get', side_effect=requests.ConnectionError):
+            with ThreadPoolExecutor(max_workers=quantidade) as grupo:
+                numeros = list(grupo.map(cadastrar, cpfs))
+
+        esperado = [f'{n:04d}' for n in range(1, quantidade + 1)]
+        self.assertEqual(sorted(n[-4:] for n in numeros), esperado)
+        self.assertEqual(ContadorAssociado.objects.get().ultimo, quantidade)

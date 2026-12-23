@@ -1,31 +1,26 @@
-# Usa a imagem slim (mais leve e com menos vulnerabilidades)
-FROM python:3.13.3-slim-bullseye
+FROM python:3.13-slim
 
-# Evita criação de arquivos .pyc e ativa logs imediatos no console
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-# Define o diretório de trabalho dentro do container
 WORKDIR /app
 
-# Cria um usuário não-root para segurança (evita rodar como root)
-RUN addgroup --system django && adduser --system --ingroup django django
+# Usuário sem privilégios e pasta dos documentos, que recebe um volume próprio
+RUN addgroup --system django \
+    && adduser --system --ingroup django django \
+    && install -d -o django -g django -m 700 /dados/documentos
 
-# Copia dependências antes do código para cache eficiente
-COPY requirements.txt /app/
-RUN pip install --upgrade pip && pip install -r requirements.txt
+# Dependências antes do código, para aproveitar o cache
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copia os arquivos do projeto para o container
-COPY . /app
+COPY . .
 
-# Permissão para o usuário não-root
-RUN chown -R django:django /app
+# Reúne CSS e imagens. Os valores abaixo só existem durante este comando.
+RUN SECRET_KEY=somente-no-build DATABASE_URL=sqlite:///:memory: python manage.py collectstatic --noinput
 
-# Troca para o usuário de execução seguro
 USER django
 
-# Expõe a porta padrão do Django
 EXPOSE 8000
 
-# Comando para iniciar o servidor Django
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn sistema_carajas.wsgi:application --bind 0.0.0.0:8000 --workers 2 --no-control-socket"]

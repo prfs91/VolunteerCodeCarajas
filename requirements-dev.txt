@@ -1,5 +1,6 @@
-# Ferramentas opcionais para dev
+-r requirements.txt
 
-black==24.3.0         # Autoformatador
-isort==5.13.2         # Organizador de imports
-pre-commit==3.7.0     # Hook para validar antes do git commit
+flake8==7.5.0
+isort==9.0.2
+pip-audit
+pre-commit==4.7.0

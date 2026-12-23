@@ -5,9 +5,10 @@
     "version": "2.0.0",
     "tasks": [
       {
-        "label": "🔁 Start Project (start.ps1)",
+        "label": "🔁 Preparar e iniciar o projeto",
         "type": "shell",
-        "command": "./start.ps1",
+        "command": "python3 iniciar.py",
+        "windows": { "command": "python iniciar.py" },
         "problemMatcher": [],
         "group": {
           "kind": "build",
@@ -28,7 +29,8 @@
       {
         "label": "🐍 Run Django Server",
         "type": "shell",
-        "command": ".venv\\Scripts\\python.exe manage.py runserver 0.0.0.0:8000",
+        "command": ".venv/bin/python manage.py runserver",
+        "windows": { "command": ".venv\\Scripts\\python.exe manage.py runserver" },
         "group": {
           "kind": "test",
           "isDefault": true

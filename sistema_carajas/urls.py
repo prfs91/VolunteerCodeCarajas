@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from associados.views import abrir_documento
 from sistema_carajas import \
     views  # Isso assume que o views.py está dentro da pasta sistema_carajas, que é onde fica o urls.py principal.
 
@@ -25,4 +26,5 @@ urlpatterns = [
     path('admin/', admin.site.urls), # URLs do Django Admin
     path('', views.home, name='home'),
     path('associados/', include('associados.urls')),  # <-- inclui as URLs do app
+    path('documentos/<path:caminho>', abrir_documento, name='abrir_documento'),
 ]

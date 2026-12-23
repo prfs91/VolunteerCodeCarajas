@@ -1,104 +1,39 @@
-# Setup do Projeto - Passo a Passo 🚀
+# Como rodar o projeto
 
-Este guia vai te ajudar a configurar o ambiente para rodar o projeto **VolunteerCodeCarajas** no seu computador, tanto no **Windows** quanto no **Linux**. Vamos fazer isso com o ambiente virtual e a instalação das dependências automaticamente! 💻
+Funciona no Linux, no Windows e no macOS. Você precisa de Git e de Python 3.11 ou mais novo.
 
----
-
-## 🪟 **Para Windows** (PowerShell)
-
-### 1️⃣ **Verifique se o PowerShell está configurado para rodar scripts**
-
-No Windows, a execução de scripts PowerShell pode ser bloqueada por segurança. Vamos liberar a execução para que o script funcione corretamente.
-
-#### 🔑 **Permissões de Execução**
-
-Abra o **PowerShell como administrador** (clique com o botão direito em "Windows PowerShell" e selecione **"Executar como administrador"**).
-
-Execute o seguinte comando:
-
-```powershell
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-Isso permite que você execute scripts baixados, desde que tenham uma assinatura confiável.
-
-### 2️⃣ **Baixe o Repositório**
-Abra o **PowerShell** no diretório onde você quer salvar o projeto e execute o seguinte:
-
-```powershell
-git clone https://github.com/prfs91/VolunteerCodeCarajas.git
-cd VolunteerCodeCarajas
-```
-### 3️⃣ **Criação e Ativação do Ambiente Virtual**
-Agora vamos garantir que o ambiente virtual esteja configurado corretamente. No PowerShell, execute o script start.ps1.
-
-Execute o seguinte comando:
-
-```powershell
-.\start.ps1
-```
-Isso irá:
-
-- **Criar um ambiente virtual** se ele não existir ainda.
-
-- **Ativar o ambiente virtual**.
-
-- **Instalar as dependências** do requirements.txt.
-
-### 4️⃣ **Abrir o Projeto no VS Code**
-Agora, abra o projeto no VS Code diretamente do PowerShell:
-
-```powershell
-code .
-```
-
-Isso abrirá o **VS Code** com o ambiente virtual ativado e as dependências instaladas.
-
-## 🐧 **Para Linux** (Terminal)
-### 1️⃣ **Instalar Dependências do Sistema**
-Antes de tudo, você pode precisar garantir que tem o Python, Git e pip instalados. No terminal, execute:
-
-```bash
-sudo apt update
-sudo apt install python3 python3-pip python3-venv git
-```
-
-### 2️⃣ **Baixe o Repositório**
-No terminal, navegue até o diretório onde você quer baixar o projeto e execute:
+## Sem Docker
 
 ```bash
 git clone https://github.com/prfs91/VolunteerCodeCarajas.git
 cd VolunteerCodeCarajas
+python3 iniciar.py
 ```
 
-### 3️⃣ **Criação e Ativação do Ambiente Virtual**
-Agora, vamos criar o ambiente virtual e ativá-lo. Execute:
+No Windows, use `python iniciar.py`. O script cria o ambiente virtual, instala as dependências,
+cria o `.env` e inicia o sistema em <http://127.0.0.1:8000>.
+
+Para criar o primeiro usuário, pare com `Ctrl+C` e rode:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+.venv/bin/python manage.py createsuperuser
 ```
-Isso criará e ativará o ambiente virtual.
 
-### 4️⃣ **Instalar as Dependências**
-Com o ambiente virtual ativado, instale as dependências do projeto:
+No Windows: `.venv\Scripts\python manage.py createsuperuser`.
+
+## Com Docker e PostgreSQL
+
+Com o `.env` criado pelo passo anterior:
 
 ```bash
-pip install -r requirements.txt
+docker compose up --build -d
+docker compose exec web python manage.py createsuperuser
 ```
-### 5️⃣ **Abrir o Projeto no VS Code**
-Agora, abra o projeto no **VS Code** diretamente do terminal:
+
+Para parar: `docker compose down`. **Não use `down -v`**: a opção `-v` apaga o banco e os documentos.
+
+## Testes
 
 ```bash
-code .
+.venv/bin/python manage.py test
 ```
-Isso abrirá o **VS Code** com o ambiente virtual ativado e as dependências instaladas.
-
-## 🚨 **Problemas Comuns**
-### ❌ **Erro: Não é possível rodar o script no PowerShell**
-Se ao rodar o start.ps1 você receber um erro dizendo que não tem permissões, execute o comando:
-
-```powershell
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-Isso deve corrigir o erro.

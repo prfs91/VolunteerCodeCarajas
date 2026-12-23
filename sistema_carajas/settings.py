@@ -54,6 +54,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # Entrega CSS e imagens do sistema no Docker
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -85,30 +86,10 @@ WSGI_APPLICATION = 'sistema_carajas.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Lê a variável 'USE_NEON' do .env para saber se deve usar banco em nuvem (com SSL) ou local (sem SSL)
-# Se não encontrar no .env, assume False (local)
-# 'cast=bool' converte a string "True"/"False" para booleano real (True/False)
-USE_NEON = config('USE_NEON', default=False, cast=bool)
-
-# Verifica se o ambiente é de produção (com Neon, Railway, etc.)
-if USE_NEON:
-    # Monta a URL de conexão com o banco, incluindo 'sslmode=require' para exigir SSL (obrigatório para bancos na nuvem)
-    DATABASE_URL = (
-        f"postgresql://{config('DB_USER')}:{config('DB_PASSWORD')}"
-        f"@{config('DB_HOST')}:{config('DB_PORT')}/{config('DB_NAME')}?sslmode=require"
-    )
-else:
-    # Monta a URL de conexão com o banco local (sem SSL)
-    DATABASE_URL = (
-        f"postgresql://{config('DB_USER')}:{config('DB_PASSWORD')}"
-        f"@{config('DB_HOST')}:{config('DB_PORT')}/{config('DB_NAME')}"
-    )
-
-
-# Converte a DATABASE_URL (string) para o formato que o Django usa para configurar o banco de dados
-# Esse dicionário vai dentro de DATABASES['default']
+# Endereço completo do banco, lido do .env.
+# Banco na nuvem: termine o endereço com ?sslmode=require
 DATABASES = {
-    'default': dj_database_url.config(default=config('DATABASE_URL'))
+    'default': dj_database_url.parse(config('DATABASE_URL')),
 }
 
 
@@ -149,7 +130,21 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Pasta com o CSS do projeto. Sem esta linha, o Django não encontra o style.css
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Documentos dos associados: ficam FORA da pasta do código
+MEDIA_ROOT = config('MEDIA_ROOT', default=str(BASE_DIR.parent / 'carajas_documentos'))
+MEDIA_URL = '/documentos/'
+
+# Quem não fez login é enviado para a tela de login do painel
+LOGIN_URL = 'admin:login'
+
+# Fora do modo de desenvolvimento, os cookies só trafegam por HTTPS
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -170,5 +165,3 @@ LOGGING = {
         'level': 'DEBUG' if DEBUG else 'INFO',
     },
 }
-
-print("DATABASE_URL EM USO:", DATABASE_URL)
