@@ -224,4 +224,4 @@ Com carinho,
 
 ---
 
-**Última modificação em:** 16/06/2025
+**Última modificação em:** 23/12/2026

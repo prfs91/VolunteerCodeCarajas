@@ -28,6 +28,7 @@ O formato segue parcialmente o padrão [Keep a Changelog](https://keepachangelog
 ### Removed
 
 - Automação da lista de contribuidores, substituída por uma imagem que se atualiza sozinha.
+- Automação da data nos documentos, que falhava por causa do token. O GitHub já mostra a data de cada arquivo.
 
 ### Security
 
