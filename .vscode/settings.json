@@ -1,7 +1,6 @@
 // Configurações do VS Code para o projeto (ex: Python, linting, formatação)
 
 {
-    "python.pythonPath": ".venv\\Scripts\\python.exe",
     "python.analysis.extraPaths": ["./src"],
     "python.terminal.activateEnvironment": true,
     "python.formatting.provider": "autopep8",
@@ -12,6 +11,8 @@
       "source.organizeImports": "explicit"
     },
     "editor.formatOnSave": true,
+    // O formatador quebra as tags do Django em duas linhas, e a página para de abrir
+    "[html]": { "editor.formatOnSave": false },
     "docker.defaultComposeFilePaths": [
       "docker-compose.yml"
     ],

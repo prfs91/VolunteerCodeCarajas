@@ -1,41 +1,39 @@
-version: "3.8"
-
 services:
   db:
     image: postgres:17
-    container_name: postgres_db
-    restart: always
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME}
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-carajas}
+      POSTGRES_USER: ${DB_USER:-carajas}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Preencha DB_PASSWORD no .env}
     ports:
-      - "5432:5432"
+      # 127.0.0.1: só este computador acessa o banco
+      - "127.0.0.1:5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data:rw
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-carajas} -d ${DB_NAME:-carajas}"]
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   web:
     build: .
-    container_name: django_app
-    command: >
-      sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
-    volumes:
-      #  - .:/app
-      - .:/code
-    ports:
-      - "8000:8000"
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     env_file:
       - .env
     environment:
-      - USE_NEON=${USE_NEON}
+      # Dentro do Docker, o endereço do banco é "db" e os documentos têm volume próprio
+      DATABASE_URL: postgresql://${DB_USER:-carajas}:${DB_PASSWORD}@db:5432/${DB_NAME:-carajas}
+      MEDIA_ROOT: /dados/documentos
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - documentos:/dados/documentos
 
 volumes:
   postgres_data:
+  documentos:

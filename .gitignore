@@ -17,3 +17,11 @@ __pycache__/
 .env
 .env.*
 *.log
+
+# Documentos enviados pelos associados: nunca vão para o GitHub
+media/
+carajas_documentos/
+/associados/ASSOC-*/
+
+# Mantém o modelo de configuração, que não tem senhas
+!.env.example
